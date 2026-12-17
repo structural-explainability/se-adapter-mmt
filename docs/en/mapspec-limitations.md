@@ -191,8 +191,6 @@ Agreement with MMT's own interpretation has not been established.
 An independent run of the official MMT system on both examples
 is required before claiming it; until then it is recorded as pending in
 [mmt.toml](https://github.com/structural-explainability/se-adapter-mmt/blob/main/src/se_adapter_mmt/mmt.toml).
-The protocol and the predictions recorded before any run are in
-[Freeze 01](https://github.com/structural-explainability/se-adapter-mmt/blob/main/freezes/freeze-01/README.md).
 
 ## Compatibility
 

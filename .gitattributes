@@ -1,5 +1,5 @@
 # ============================================================
-# .gitattributes (ALL-REPOS + CUSTOM)
+# .gitattributes (ALL-REPOS)
 # ============================================================
 # Updated: 2026-12-17
 #
@@ -240,20 +240,3 @@ desktop.ini  binary
 # WHY: Exclude documentation and tests from GitHub language statistics.
 docs/**   linguist-documentation
 tests/**  linguist-documentation
-
-
-# ============================================================
-# === CUSTOM: Preserved research evidence ===
-# ============================================================
-
-# WHY: These research records are checksum-manifested (SHA256SUMS) and must
-# remain byte-stable across platforms (RECORD_PRESERVATION.md section 7).
-# WHY: -text disables Git line-ending normalization without marking the files
-# binary, so readable text diffs remain available.
-# NOTE: These rules appear after the ALL-REPOS rules because later matching
-# rules override earlier attributes for the same paths.
-
-freezes/**          -text
-registrations/**    -text
-results/**          -text
-interpretations/**  -text

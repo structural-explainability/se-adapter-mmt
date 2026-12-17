@@ -32,9 +32,6 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - MapSpec limitations assessment.
 - Assignment accounting per view: explicit declarations, filled, and
   explicit holes, with implicit assignments from includes kept separate.
-- Freeze 01 (draft): native verification protocol with predictions recorded
-  before any run, pinned environment, comparison instrument, and the manual
-  workflow `verify-mmt-native.yml`.
 - prek excludes the native MMT examples, so autofixing hooks never rewrite
   upstream bytes (trailing whitespace, missing final newline).
 - Support for Python 3.14 and 3.15, tested by `release-pypi-versions.yml`.
@@ -119,9 +116,6 @@ uv run se-mapspec inspect examples/inspection-ifip21.toml
 # Verify the native MMT examples still match their upstream digests after hooks ran (expect True twice).
 (Get-FileHash examples/3-literalsrules.mmt).Hash -eq "b814e428c0eb6e24802f23830e4d94013e0dc6eeb49a75ecf568084969b1a9a2"
 (Get-FileHash examples/IFIP21_tutorial.mmt).Hash -eq "780f3736fcfbeeca8665dc13c271ab99c679680394d1596b2fdc182be7451a7f"
-
-# Run Freeze 01's engineering validation in its own project.
-uv run --project freezes/freeze-01 pytest freezes/freeze-01/tests
 
 # Remove old build artifacts.
 Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue

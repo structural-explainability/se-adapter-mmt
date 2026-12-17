@@ -23,17 +23,6 @@ to `se-mapspec` commands.
 - Recorded results are engineering observations,
   not independent empirical confirmation.
 
-## Records
-
-| Work                      | Location                                                     | Rule                                                     |
-| ------------------------- | ------------------------------------------------------------ | -------------------------------------------------------- |
-| The adapter               | `src/`, `tests/`, `examples/`, `docs/`                       | Living; changes with each release.                       |
-| Formal experiments        | `freezes/`, `registrations/`, `results/`, `interpretations/` | Prospective registration; immutable records.             |
-
-Formal records follow the SE Scientific Record Preservation contract,
-copied into each freeze. [Freeze 01](https://github.com/structural-explainability/se-adapter-mmt/blob/main/freezes/freeze-01/README.md) (draft) holds native verification
-of this adapter with the official MMT system; no run has been performed.
-
 ## Where Decisions Live
 
 These sources are authoritative; this site does not repeat them.

@@ -69,8 +69,6 @@ Identifiers are relative to `http://cds.omdoc.org/examples/tutorial`.
 Qualifying a name by the view's domain manufactures an identifier
 that MMT does not declare: constructing a fully qualified identifier
 requires interpretation. The adapter therefore keeps each name as written.
-These traced identifiers are predictions for native verification
-([Freeze 01](https://github.com/structural-explainability/se-adapter-mmt/blob/main/freezes/freeze-01/README.md)).
 
 ## Setup
 
@@ -169,7 +167,7 @@ uv run se-mapspec inspect examples/inspection.toml --write
 - Implicit assignments from `EtaExt`'s include of `?STT`
   are kept separate: neither enumerated nor counted.
 - The accounting is complete relative to the reader's segmentation of the document.
-  Whether MMT recognizes the same 7 explicit declarations is a verification prediction.
+  Whether MMT recognizes the same 7 explicit declarations remains unverified.
   se-mapspec reports this as a row with no mapping view,
   which is why the inspection exits 1.
 
@@ -194,8 +192,6 @@ produce the same bytes.
 Pending. No run of the official MMT system has been performed on these documents,
 so agreement between this adapter's structural reading
 and MMT's own interpretation is not claimed.
-The protocol, pinned environment, and predictions recorded before any run are in
-[Freeze 01](https://github.com/structural-explainability/se-adapter-mmt/blob/main/freezes/freeze-01/README.md).
 
 See [MapSpec Limitations](https://structural-explainability.github.io/se-adapter-mmt/en/mapspec-limitations/)
 for what these observations show about the shared representation.

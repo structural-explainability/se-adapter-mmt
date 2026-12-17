@@ -70,16 +70,9 @@
 
 # Don't check any of these locations
 # WHY: A long list allows us to reuse this file in multiple projects without modification.
-# CUSTOM: Ignore preserved scientific records; autofixing hooks must never
-# rewrite checksummed bytes (RECORD_PRESERVATION.md REQ-F06).
-# CUSTOM: Ignore native MMT examples; they are preserved byte for byte
-# from upstream (examples/README.md), including trailing whitespace.
+# CUSTOM: Ignore native MMT examples; preserve upstream bytes.
 exclude = '''(?x)^(
     examples/.*\.mmt$|
-    freezes/|
-    registrations/|
-    results/|
-    interpretations/|
     .*\.egg-info/|
     .*\.log|
     \.coverage|
@@ -180,7 +173,7 @@ name = "C3) Check for filename case conflicts"
 # ============================================================
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.7"
+rev = "v0.17.6"
 
 # === RUFF FORMAT PYTHON ===
 

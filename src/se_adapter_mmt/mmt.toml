@@ -43,8 +43,8 @@ distribution = "se-adapter-mmt"
 #      names against the domain's dependency closure, which this reader
 #      does not attempt. Syntactic qualification can manufacture a wrong
 #      identifier: u in a view out of Monoid is not Monoid?u. A manual
-#      trace predicts Semigroup?u through an include (examples/README.md);
-#      confirmation by the MMT system is pending (freezes/freeze-01).
+#      trace indicates Semigroup?u through an include (examples/README.md);
+#      confirmation by the MMT system is pending.
 # OBS: target is the native definiens text, unparsed. A single token
 #      may still be notation for a compound term (nil for nilOf _).
 

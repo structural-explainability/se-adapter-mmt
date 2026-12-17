@@ -150,11 +150,6 @@ build.targets.sdist.include = [
 
 # === TOOL: UV ===
 
-[tool.ty.environment]
-# WHY: Resolve each freeze's instrument for its tests; a freeze keeps its own
-#      project and lockfile (freezes/freeze-01/pyproject.toml).
-extra-paths = ["freezes/freeze-01/src"]
-
 [tool.uv]
 # WHY: Install all dependency groups defined by this repository by default.
 # This keeps the canonical setup command identical across project types while
