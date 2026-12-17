@@ -1,6 +1,8 @@
 # ============================================================
-# .github/workflows/release-pypi-versions.yml
+# .github/workflows/release-pypi-versions.yml (CUSTOM)
 # ============================================================
+# Updated: 2026-12-17
+#
 # WHAT: A GitHub Actions workflow that runs the test suite on each
 #       Python version this package supports.
 #

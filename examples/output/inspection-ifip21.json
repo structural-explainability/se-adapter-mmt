@@ -1,0 +1,184 @@
+{
+  "result_version": 2,
+  "operation": "inspect",
+  "outcome": "rejected",
+  "configuration": {
+    "path": "inspection-ifip21.toml",
+    "sha256": "34627191ca9e0c37b5ac54e1978ece3521f6cfaef9477dbd171f385ebf8223dc",
+    "modes": [
+      "strict",
+      "permissive"
+    ]
+  },
+  "native": {
+    "path": "IFIP21_tutorial.mmt",
+    "format": "mmt-surface-syntax",
+    "specification_version": null,
+    "sha256": "780f3736fcfbeeca8665dc13c271ab99c679680394d1596b2fdc182be7451a7f",
+    "size_bytes": 3200,
+    "row_count": 7
+  },
+  "adapter": {
+    "id": "mmt",
+    "specification": "MMT",
+    "specification_url": "https://uniformal.github.io/doc/language/",
+    "distribution": "se-adapter-mmt",
+    "version": "0.1.1.dev0+d20261217",
+    "api_version": 1,
+    "limitations": [
+      {
+        "feature": "term_parsing",
+        "reason": "not_implemented_definiens_kept_as_native_text"
+      },
+      {
+        "feature": "notation_resolution",
+        "reason": "requires_mmt_system"
+      },
+      {
+        "feature": "reference_resolution",
+        "reason": "requires_mmt_system"
+      },
+      {
+        "feature": "type_checking",
+        "reason": "requires_mmt_system"
+      },
+      {
+        "feature": "view_totality",
+        "reason": "requires_domain_dependency_closure"
+      },
+      {
+        "feature": "implicit_assignments_from_includes",
+        "reason": "not_enumerated"
+      },
+      {
+        "feature": "relation_is_enclosing_view_uri",
+        "reason": "mapspec_has_no_correspondence_context_field"
+      },
+      {
+        "feature": "assignment_kind_domain_codomain_location",
+        "reason": "mapspec_mapping_view_has_no_field"
+      },
+      {
+        "feature": "nested_modules_and_structures",
+        "reason": "not_supported"
+      },
+      {
+        "feature": "native_verification_with_mmt_system",
+        "reason": "pending"
+      }
+    ]
+  },
+  "tools": {
+    "parser": "se-adapter-mmt structural reader/0.1.1.dev0+d20261217",
+    "se_mapspec": "0.3.0",
+    "python": "3.15.0"
+  },
+  "parsing": {
+    "accepted_mode": "permissive",
+    "attempts": [
+      {
+        "mode": "strict",
+        "accepted": false,
+        "diagnostic": "the adapter's strict inspection policy rejects 1 construct(s) the structural reader cannot enumerate or does not recognize: line 44: view EtaExt includes ?STT; the assignments this include adds are implicit and are not enumerated. This is an adapter-defined policy, not MMT's acceptance or rejection. The permissive policy inspects the remaining structure and reports each construct; see mmt.toml [mmt.strict].",
+        "warnings": [
+          "line 44: view EtaExt includes ?STT; the assignments this include adds are implicit and are not enumerated",
+          "line 43: view EtaExt: 1 explicit assignment declaration(s) identified by the structural reader: 1 filled, 0 explicit hole(s); implicit assignments from 1 include(s) are neither enumerated nor counted",
+          "line 75: view ListMonad: 6 explicit assignment declaration(s) identified by the structural reader: 5 filled, 1 explicit hole(s)",
+          "line 88: native hole: view ListMonad assigns assoc the placeholder '_'; counted as a native row, not as a mapping",
+          "line 3: meta-theory ur:?LF is not declared in this document; interpreting the document requires it"
+        ]
+      },
+      {
+        "mode": "permissive",
+        "accepted": true,
+        "diagnostic": null,
+        "warnings": [
+          "line 44: view EtaExt includes ?STT; the assignments this include adds are implicit and are not enumerated",
+          "line 43: view EtaExt: 1 explicit assignment declaration(s) identified by the structural reader: 1 filled, 0 explicit hole(s); implicit assignments from 1 include(s) are neither enumerated nor counted",
+          "line 75: view ListMonad: 6 explicit assignment declaration(s) identified by the structural reader: 5 filled, 1 explicit hole(s)",
+          "line 88: native hole: view ListMonad assigns assoc the placeholder '_'; counted as a native row, not as a mapping",
+          "line 3: meta-theory ur:?LF is not declared in this document; interpreting the document requires it"
+        ]
+      }
+    ]
+  },
+  "native_fields": {
+    "metadata": null,
+    "columns": null
+  },
+  "projection": {
+    "projected_fields": [
+      "assignment.definiens",
+      "assignment.name",
+      "view.uri"
+    ],
+    "unprojected_fields": [
+      "assignment.kind",
+      "assignment.location",
+      "theory.declaration",
+      "view.codomain",
+      "view.domain",
+      "view.implicit",
+      "view.include",
+      "view.location"
+    ],
+    "missing_required_fields": [],
+    "parsed_metadata_fields": [
+      "document.namespace"
+    ]
+  },
+  "mappings": {
+    "count": 6,
+    "rows_not_viewed": 1,
+    "items": [
+      {
+        "index": 0,
+        "source": "eta",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?EtaExt",
+        "target": "[A,B,F] ext [x] refl",
+        "modifier": null,
+        "justification": null
+      },
+      {
+        "index": 1,
+        "source": "operator",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?ListMonad",
+        "target": "list",
+        "modifier": null,
+        "justification": null
+      },
+      {
+        "index": 2,
+        "source": "unit",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?ListMonad",
+        "target": "[A] [x] x,nil",
+        "modifier": null,
+        "justification": null
+      },
+      {
+        "index": 3,
+        "source": "bind",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?ListMonad",
+        "target": "[A,B][l,f] flatMap f l",
+        "modifier": null,
+        "justification": null
+      },
+      {
+        "index": 4,
+        "source": "neutral_left",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?ListMonad",
+        "target": "[A,B,F,X] induction (F@X) ([u] (fold B (<B>⇒<B>) (λ [x]x) ([a,f]λ [l]a,(f@l)) u)@nil = u)\n     refl\n     [x,xs,p] cong ([u] x,u) p",
+        "modifier": null,
+        "justification": null
+      },
+      {
+        "index": 5,
+        "source": "neutral_right",
+        "relation": "http://foswiki.cs.uu.nl/foswiki/IFIP21/Goteborg/MMT-tutorial-final?ListMonad",
+        "target": "[A,m] induction m ([u: tm <A>] (flatten (map (λ [x]x,nil) u))=u)\n       refl\n       [x,xs,p] cong ([u]x,u) p",
+        "modifier": null,
+        "justification": null
+      }
+    ]
+  }
+}

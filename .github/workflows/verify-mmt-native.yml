@@ -1,6 +1,8 @@
 # ============================================================
-# .github/workflows/verify-mmt-native.yml
+# .github/workflows/verify-mmt-native.yml (CUSTOM)
 # ============================================================
+# Updated: 2026-12-17
+#
 # WHAT: Runs freeze-01 experiment e01: the official MMT system on the
 #       adapter's examples, compared with predictions recorded beforehand.
 #

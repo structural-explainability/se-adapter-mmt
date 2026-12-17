@@ -1,7 +1,7 @@
 # ============================================================
-# prek.toml (ALL-PY-SRC-REPOS)
+# prek.toml (ALL-PY-SRC-REPOS + CUSTOM)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2026-12-17
 #
 # WHAT: A configuration file for automated Git hooks.
 #       Git tracks changes to project files and records them in commits.
@@ -72,7 +72,10 @@
 # WHY: A long list allows us to reuse this file in multiple projects without modification.
 # CUSTOM: Ignore preserved scientific records; autofixing hooks must never
 # rewrite checksummed bytes (RECORD_PRESERVATION.md REQ-F06).
+# CUSTOM: Ignore native MMT examples; they are preserved byte for byte
+# from upstream (examples/README.md), including trailing whitespace.
 exclude = '''(?x)^(
+    examples/.*\.mmt$|
     freezes/|
     registrations/|
     results/|
@@ -177,7 +180,7 @@ name = "C3) Check for filename case conflicts"
 # ============================================================
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"
+rev = "v0.17.7"
 
 # === RUFF FORMAT PYTHON ===
 

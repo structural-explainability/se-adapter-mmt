@@ -1,7 +1,7 @@
 # ============================================================
-# .gitattributes (ALL-REPOS)
+# .gitattributes (ALL-REPOS + CUSTOM)
 # ============================================================
-# Updated: 2026-10-11
+# Updated: 2026-12-17
 #
 # WHAT: A Git configuration file that defines how Git handles project files.
 #       It identifies text and binary files, controls line endings,
