@@ -1,0 +1,108 @@
+# ============================================================
+# SE_MANIFEST.toml (Repository Declaration)
+# ============================================================
+
+schema = "se-manifest-schema"
+schema_version = "0.6.1"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+# === Framework Context ===
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
+
+# === Repository Identity ===
+
+[repository]
+organization = "structural-explainability"
+name = "se-adapter-mmt"
+class = "adapter"
+kind = "mapping"
+since = "2026"
+status = "active"
+summary = "MMT adapter for structural inspection of native theory morphisms and MapSpec mapping views."
+
+# === Layer Position ===
+
+[layer]
+role = "adapter"
+space = "mapping"
+
+# === Dependency Declarations ===
+
+[depends]
+required = [
+    { repository = "se-mapspec", kind = "semantic", version = "main" },
+]
+optional = []
+
+# === Provided Artifacts ===
+
+[provides]
+artifacts = [
+    "mmt-adapter",
+    "mmt-native-inspection",
+    "mmt-structural-reader",
+    "mmt-mapping-view",
+    "mmt-projection-report",
+]
+
+# === Scope ===
+
+[scope]
+includes = [
+    "inspection of native MMT surface-syntax documents",
+    "segmentation at MMT's documented structural delimiters",
+    "recording of reader verdicts and warnings by parsing mode",
+    "reporting of holes, unrecognized constructs, unresolved names, and undeclared dependencies",
+    "projection of declared view assignments into MapSpec mapping views",
+    "byte-for-byte preservation of authoritative native artifacts",
+    "reporting of unprojected fields and known limitations",
+    "adapter registration through Python entry points",
+    "conformance testing against the shared MapSpec adapter contract",
+]
+
+excludes = [
+    "definition of the MMT language or its syntax",
+    "parsing, resolution, type checking, or totality checking of MMT terms and views",
+    "definition of shared MapSpec vocabulary or adapter contracts",
+    "modification of authoritative native artifacts",
+    "determination of semantic correctness of mapping assertions",
+    "cross-representation comparison and translation orchestration",
+    "domain-specific reasoning or inference",
+]
+
+# === Compatibility ===
+
+[compatibility]
+constitution = "main"
+kernel = "main"
+mapspec = "main"
+
+# === Validation ===
+
+[validation]
+entrypoint = "none"
+
+# === Naming ===
+
+[naming]
+pattern = "se-adapter-{standard}"
+
+# === Governance ===
+
+[governance]
+authority = "structural-explainability"
+
+# === Citation ===
+
+[citation]
+cff = "CITATION.cff"
+preferred = "CITATION.cff"
+
+# === Traceability ===
+
+[traceability]
+identifier_map = "none"

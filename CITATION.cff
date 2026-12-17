@@ -1,0 +1,58 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+# REQ: Professional open projects SHOULD include this file.
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
+
+cff-version: "1.2.0"
+message: "If you use this work, please cite it using the metadata in CITATION.cff."
+type: software
+
+title: "Structural Explainability MapSpec Adapter for MMT"
+version: "0.1.0"
+date-released: "2026-12-17"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, School of Computer Science and Information Systems, Maryville, MO, USA"
+
+repository-code: "https://github.com/structural-explainability/se-adapter-mmt"
+url: "https://github.com/structural-explainability/se-adapter-mmt"
+license: MIT
+
+abstract: >
+  An adapter that connects theory morphisms (views) written in MMT surface
+  syntax to the Structural Explainability MapSpec (se-mapspec) interfaces.
+  MMT has no Python implementation, so the adapter reads document structure
+  itself, segmenting at MMT's documented structural delimiters as MMT's own
+  reader does, using only the Python standard library. It records namespaces,
+  theories, views, and each declared assignment with its definiens kept as
+  native text, and reports holes, includes whose assignments are implicit,
+  unrecognized constructs, unresolved names, and modules a document depends
+  on but does not declare. Each declared assignment other than a hole is
+  exposed as a MapSpec mapping view whose relation identifies the enclosing
+  view. The native document remains authoritative and is preserved byte for
+  byte. The adapter does not parse terms, resolve references, type-check, or
+  check totality; agreement with the MMT system is recorded as pending until
+  independently verified. Installing the package registers the adapter with
+  se-mapspec through a Python entry point, and its tests run se-mapspec's
+  shared adapter contract on independently developed MathHub examples.
+
+# REQ: Same keywords as pyproject.toml, alphabetical, no duplicates.
+keywords:
+  - interoperability
+  - mapping-inspection
+  - mapspec
+  - mathematical-knowledge-management
+  - mmt
+  - plugin-architecture
+  - provenance
+  - python
+  - reproducibility
+  - research-software
+  - structural-explainability
+  - theory-morphisms

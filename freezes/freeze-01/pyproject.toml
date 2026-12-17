@@ -1,0 +1,34 @@
+# ============================================================
+# freezes/freeze-01/pyproject.toml
+# ============================================================
+# WHAT: The freeze's own project: the comparison instrument and its tests.
+#
+# WHY: A freeze is independently executable without the adapter's
+#      mutable research code (RECORD_PRESERVATION.md REQ-P01).
+#
+# REQ: No runtime dependencies; the instrument uses the standard library.
+# REQ: After finalization, this file and uv.lock never change.
+# ============================================================
+
+[project]
+name = "se-adapter-mmt-freeze-01"
+version = "0.1.0"
+description = "Freeze 01: native verification of se-adapter-mmt with the official MMT system."
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+mmt-native-compare = "mmt_native_verification.compare:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mmt_native_verification"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

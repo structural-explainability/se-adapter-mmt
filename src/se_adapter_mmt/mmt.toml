@@ -1,0 +1,147 @@
+# ============================================================
+# src/se_adapter_mmt/mmt.toml
+# ============================================================
+# WHAT: Declares the MMT adapter's interoperability configuration.
+#
+# WHY: Keep specification-specific configuration separate from
+#      shared computational mechanisms.
+#
+# REQ: Preserve native correspondence semantics.
+# REQ: Declare projection rules and known adapter limitations.
+# REQ: Do not infer substantive mapping correctness from parsing.
+# REQ: Claim only what the structural reader establishes:
+#      segmentation by MMT's documented structural delimiters.
+# ============================================================
+
+config_version = 1
+
+# === ADAPTER IDENTITY ===
+
+[adapter]
+id = "mmt"
+specification = "MMT"
+specification_url = "https://uniformal.github.io/doc/language/"
+format = "mmt-surface-syntax"
+
+# === IMPLEMENTATION ===
+# WHY: No Python implementation of MMT exists, and the MMT system
+#      (Scala, JVM) may be redistributed only without modification.
+#      This adapter's own structural reader is the parser; it reads
+#      structure only and never parses, resolves, or type-checks terms.
+
+[parser]
+distribution = "se-adapter-mmt"
+
+# === PROJECTION ===
+# WHY: Explicitly map native structural roles to common inspection fields.
+# OBS: MMT declares no predicate per assignment; the enclosing view
+#      is the correspondence. relation therefore carries the view's
+#      MMT URI (namespace?view). It identifies the morphism that
+#      contains the assignment; it is not a predicate vocabulary term
+#      and must not be compared with SSSOM predicates.
+# OBS: source is the assignment name exactly as written. MMT resolves
+#      names against the domain's dependency closure, which this reader
+#      does not attempt. Syntactic qualification can manufacture a wrong
+#      identifier: u in a view out of Monoid is not Monoid?u. A manual
+#      trace predicts Semigroup?u through an include (examples/README.md);
+#      confirmation by the MMT system is pending (freezes/freeze-01).
+# OBS: target is the native definiens text, unparsed. A single token
+#      may still be notation for a compound term (nil for nilOf _).
+
+[projection.required]
+"assignment.name" = "source"
+"view.uri" = "relation"
+"assignment.definiens" = "target"
+
+# === MMT STRUCTURAL SYNTAX ===
+# WHY: The reader is driven by this table, so its recognized syntax
+#      is declared as data and documented in one place.
+# REQ: Follow https://uniformal.github.io/doc/language/delimiters.html and
+#      the MMT reader that implements it (Reader.scala, StructureParser.scala at
+#      https://github.com/UniFormal/MMT/tree/71814b0fec9c1f2dbe7d677ab65bb433bc90ec08/src/mmt-api/src/main/info/kwarc/mmt/api/parser).
+# OBS: Each delimiter has a Unicode and an ASCII control-character form.
+#      A higher delimiter also ends every lower level; FS ends the document.
+
+[mmt.delimiters]
+module = ["❚", "\u001d", "\u001c"] # U+275A or GS; FS ends the document
+declaration = ["❙", "\u001e"]       # U+2759 or RS: ends a declaration
+object = ["❘", "\u001f"]            # U+2758 or US: separates declaration parts
+# WHY: MMT skips delimiters inside balanced PU1/PU2 escapes. The reader
+#      does not interpret escapes, so a document containing one is rejected
+#      rather than segmented wrongly.
+escapes = ["\u0091", "\u0092"]
+
+[mmt.keywords]
+namespace = "namespace"
+import = "import"
+theory = "theory"
+view = "view"
+implicit = "implicit"
+include = "include"
+# WHY: Both arrows appear in independently written views.
+arrows = ["->", "→"]
+# WHY: MMT reads any declaration starting with "/" as an opaque element
+#      (for example // comments and /T text) that runs to the end of the
+#      declaration, or of the module at document level, not of the line.
+opaque_prefixes = ["/"]
+
+[mmt.assignments]
+# WHY: A definiens consisting only of this token is a native hole:
+#      declared, but not filled in. It is never counted as a mapping.
+placeholder = "_"
+
+[mmt.strict]
+# WHY: Strict and permissive are adapter-defined inspection policies,
+#      not MMT's acceptance or rejection of a document.
+#      The strict policy rejects any artifact containing a construct whose
+#      assignments the reader cannot enumerate or does not recognize.
+#      The permissive policy accepts it and reports each one as a warning.
+reject = [
+    "unsupported_top_level",
+    "unsupported_view_declaration",
+    "view_include",
+    "nested_module",
+]
+
+# === LIMITATIONS ===
+# WHY: Declare known implementation limitations as structured data.
+
+[[limitations]]
+feature = "term_parsing"
+reason = "not_implemented_definiens_kept_as_native_text"
+
+[[limitations]]
+feature = "notation_resolution"
+reason = "requires_mmt_system"
+
+[[limitations]]
+feature = "reference_resolution"
+reason = "requires_mmt_system"
+
+[[limitations]]
+feature = "type_checking"
+reason = "requires_mmt_system"
+
+[[limitations]]
+feature = "view_totality"
+reason = "requires_domain_dependency_closure"
+
+[[limitations]]
+feature = "implicit_assignments_from_includes"
+reason = "not_enumerated"
+
+[[limitations]]
+feature = "relation_is_enclosing_view_uri"
+reason = "mapspec_has_no_correspondence_context_field"
+
+[[limitations]]
+feature = "assignment_kind_domain_codomain_location"
+reason = "mapspec_mapping_view_has_no_field"
+
+[[limitations]]
+feature = "nested_modules_and_structures"
+reason = "not_supported"
+
+[[limitations]]
+feature = "native_verification_with_mmt_system"
+reason = "pending"

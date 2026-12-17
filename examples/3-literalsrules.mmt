@@ -1,0 +1,75 @@
+namespace http://cds.omdoc.org/examples/tutorial❚
+
+// We declared 'lfrules' and 'stdlit' as a namespace abbreviation in order to include some rules later.❚
+import lfrules scala://lf.mmt.kwarc.info/❚
+import stdlit scala://uom.api.mmt.kwarc.info/❚
+
+theory Nat : ?NatDed =
+	/T We start with a sort for the natural numbers and an abbreviation ℕ for the terms
+		of that sort - i.e. the type of actual numbers, which we will populate with literals: ❙
+	Nat : sort ❙
+	ℕ = tm Nat ❙
+
+	/T The literals are provided by special rules using the 'rule' keyword.
+	   In the simplest case, this takes the qualified id of a Scala class, which must be exist on the classpath on implement MMT's 'Rule' interface.
+	   Here we use a rule that comes packaged with MMT. It is parametric and takes as arguments
+	   - a piece of syntax in theory
+	   - a semantics for it implemented in Scala
+	   For a type, a the semantics consists of an arbitrary set of Scala objects (given by an instance of the SemanticType class), for a function on such types by a Scala function (given by an instance of the SemanticOperator class).
+	   Arbitrary Scala objects can be used as long as they can be found on the classpath, but some particularly important ones come bundles with MMT.
+	   Those are the ones we use here.❙
+	   
+	// This realizes the syntactic type ℕ with the semantic type of standard natural numbers.❙
+  rule lfrules?Realize ℕ stdlit?StandardNat❙
+
+	/T Realizing a type introduces literals for all its objects as well as a lexing rule for them.
+	   To see whether it works, let's define the constant "zero" as the literal 0: ❙
+	zero: ℕ❘ = 0 ❙
+	
+	/T In addition to RealizedType rules, there are also RealizedOperator rules, which allow us
+		to associate a function on literals declared in MMT with a corresponding implementation 
+		in Scala. We can use this to implement the successor function: ❙
+	S : ℕ ⟶ ℕ ❙
+	// We realize the syntactic function S with the semantic function for the usual successor function.❙
+  rule lfrules?Realize S stdlit?Arithmetic/Succ❙
+
+	/T MMT will now simplify every instance of S being applied to literals to the actual
+		computation result. We can test this, by proving that the successor
+		of 17 is 18 by reflexivity of equality alone: ❙
+	succ_test : ⊢ S 17 = 18 ❘ = refl❙
+  
+	/T Succ is implemented in such a way that it can be inverted, which MMT will use for unification, when working with terms that contain both literals and other terms.
+	The declarations below trigger, during type-checking, the unification problem
+	S ?x = 5, which is solved as ?x = 4 by the inversion rule provided by Succ.❙
+	succ_nonzero : {x} ⊢ ¬ S x = 0❘ # succ_nonzero %I1❙
+  succ_test_2 : ⊢ ¬ 5 = 0❘ = succ_nonzero❙
+	
+	/T Now for the same thing with addition: ❙
+	plus : ℕ ⟶ ℕ ⟶ ℕ ❘ # 1 + 2 prec 40 ❙
+	rule lfrules?Realize plus stdlit?Arithmetic/Plus❙
+	
+	/T We can again test, whether this works by proving an equality with refl: ❙
+	plus_test : ⊢ 5 + 5 = 10 ❘ = refl❙
+	
+	/T We use Scala to implement computations on literals.
+	   Additionally, we need symbolic rewrite rules for working with other expressions.
+	   The LF plugin includes a ChangeListener that automatically generates rewrite rules from certain constants.
+	   To do so, we add the role Simplify to the constants.
+	   We must have previously added roles Judgment and Eq to ⊢ and =, respectively.❙
+	plus_def1 : {x} ⊢ x + zero = x ❘ # plus_def1 1 ❘ role Simplify ❙
+	plus_def1b : {x} ⊢ zero + x = x ❘ role Simplify ❙
+	plus_def2 : {x,y} ⊢ S x + y = S (x + y) ❘ role Simplify ❙
+	plus_def2b : {x,y} ⊢ x + S y = S (x + y) ❘ role Simplify ❙
+	/T The generate rules will make MMT rewrite the left to the right side of the equality during type-checking. ❙
+	
+	/T We also add associativity (omitting the proof), which we need in the view below.❙
+  plus_assoc : {x,y,z} ⊢ (x + y) + z = x + (y + z) ❘ # plus_assoc 1 2 3 ❙
+❚
+	
+view NatAsMonoid : ?Monoid → ?Nat =
+	u = Nat ❙
+	comp = plus ❙
+	unit = zero ❙
+	assoc = allI ([x] allI ([y] allI (plus_assoc x y))) ❙
+	unit_axiom = allI ([x] plus_def1 x) ❙
+❚

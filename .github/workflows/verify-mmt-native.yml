@@ -1,0 +1,86 @@
+# ============================================================
+# .github/workflows/verify-mmt-native.yml
+# ============================================================
+# WHAT: Runs freeze-01 experiment e01: the official MMT system on the
+#       adapter's examples, compared with predictions recorded beforehand.
+#
+# WHEN: Started by hand only, for a rehearsal or a registered formal run.
+#
+# TRIGGER: Manual (workflow_dispatch). Never on push or pull request.
+#
+# WHY: Provides a reproducible Java environment, so a run needs no
+#      local Java installation.
+#
+# REQ: CI MUST validate only; it never persists file changes or deploys.
+#      The run record is uploaded as an artifact; committing it is a
+#      separate, human step (freezes/freeze-01/RUN.md).
+# REQ: A formal run requires its registration on main and a freeze tag.
+# OBS: Java and MMT are verification tools; they are not adapter dependencies.
+# ============================================================
+
+name: Verify MMT (native)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Registered RUN_ID (YYYYMMDDTHHMMSSZ); empty for a rehearsal"
+        required: false
+        default: ""
+      freeze_tag:
+        description: "Freeze tag for a formal run, for example freeze-01-a01"
+        required: false
+        default: ""
+
+permissions:
+  contents: read # WHY: Least privilege; the run reads the repository only.
+
+concurrency:
+  group: verify-mmt-native-${{ github.ref }}
+  cancel-in-progress: false # WHY: Never cancel a run that may be registered.
+
+jobs:
+  e01:
+    name: Freeze 01, experiment e01
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: A1) Checkout repository code with tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # WHY: A formal run resolves its freeze tag to a commit.
+
+      - name: A2) Install Java (Temurin 21 LTS, the proposed environment)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: A3) Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: A4) Run the experiment
+        shell: pwsh
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          FREEZE_TAG: ${{ inputs.freeze_tag }}
+        run: |
+          $script = "freezes/freeze-01/experiments/e01/execute.ps1"
+          $work = Join-Path $env:RUNNER_TEMP "mmt-e01"
+          if ($env:RUN_ID) {
+            & $script -Work $work -RunId $env:RUN_ID -FreezeTag $env:FREEZE_TAG
+          } else {
+            & $script -Work $work -Rehearsal
+          }
+
+      - name: A5) Upload the run record (including a failed run)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: freeze-01-e01-${{ inputs.run_id || 'rehearsal' }}
+          path: |
+            results/freeze-01/
+            ${{ runner.temp }}/mmt-e01/record/
+          if-no-files-found: warn
