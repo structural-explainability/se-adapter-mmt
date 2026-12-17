@@ -11,7 +11,7 @@ message: "If you use this work, please cite it using the metadata in CITATION.cf
 type: software
 
 title: "Structural Explainability MapSpec Adapter for MMT"
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-17"
 
 authors:

@@ -13,6 +13,20 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.1.1] - 2026-12-17
+
+### Changed
+
+- Restore standard repository configuration while retaining protection for
+  unmodified native MMT examples.
+
+### Removed
+
+- Draft scientific experiment infrastructure, the native-verification workflow,
+  and related release procedure requirements.
+
+---
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
@@ -158,7 +172,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-adapter-mmt/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-adapter-mmt/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/structural-explainability/se-adapter-mmt/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/structural-explainability/se-adapter-mmt/releases/tag/v0.1.0
 
 <!-- markdownlint-enable MD024 -->
