@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Streamlined CHANGELOG.md.
+
 ---
 
 ## [0.1.1] - 2026-12-17
@@ -78,41 +82,35 @@ Do not manually edit the generated `src/se_adapter_mmt/_version.py`.
 
 ### Task 2. Set Up & Validate
 
-Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
+NOTE: These commands will update key project support
+files to those maintained by the PUP pack projects
+and get the project situated for pushing or releasing.
+Informational and suppressed security findings are fine.
+To run steps one at a time,
+see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ```shell
-git update-git-for-windows
-uv self update
-uvx pup-clean@latest
-uvx pup-clean@latest --delete
-npx markdownlint-cli2 --fix
+# Optional - helps with frequent uvx calls.
+$env:GITHUB_TOKEN = gh auth token
 
-uv lock --upgrade
-uv sync --all-extras
-uv run pytest
-uv run ty check
-uv run ruff check .
+# Update supporting files.
+uvx pup-up@latest --write
+
+# Get project situated for pushing.
+uvx pup-sit@latest
+
+# Test the CUSTOM built package.
+uv run --isolated --no-project --with (Get-Item dist/*.whl).FullName python -c "import se_adapter_mmt; print(se_adapter_mmt.__file__)"
 ```
 
-Required. Update GitHub Actions and
-pin all action references to specific vx.y.z SHAs.
-Then audit the resulting GitHub configuration
-for security findings.
-Informational/ignored and some suppressed are fine.
+If `pup-sit` stops, fix the problem it shows and run it again.
+Optional: Check the docs (CTRL+C to quit).
 
 ```shell
-uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
-uvx zizmor@latest .github/
+uv run python -m zensical serve
 ```
 
-Always last. Get situated for release.
-If Mac/linux, use `bash sit.sh`.
-
-```shell
-./sit.ps1
-uvx cffconvert --validate
-uvx --with packaging validate-pyproject pyproject.toml
-```
+Then run the checks for this project.
 
 ```shell
 # Check this adapter's CITATION.cff version against its pyproject.toml fallback-version.
@@ -131,19 +129,6 @@ uv run se-mapspec inspect examples/inspection-ifip21.toml
 (Get-FileHash examples/3-literalsrules.mmt).Hash -eq "b814e428c0eb6e24802f23830e4d94013e0dc6eeb49a75ecf568084969b1a9a2"
 (Get-FileHash examples/IFIP21_tutorial.mmt).Hash -eq "780f3736fcfbeeca8665dc13c271ab99c679680394d1596b2fdc182be7451a7f"
 
-# Remove old build artifacts.
-Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
-
-# Build both distributions.
-uv build
-
-# Validate only Python distribution artifacts.
-$artifacts = Get-ChildItem dist -File |
-    Where-Object { $_.Name -match '\.(whl|tar\.gz)$' } |
-    Select-Object -ExpandProperty FullName
-
-uvx twine check @artifacts
-
 # Verify that the wheel contains the adapter configuration and entry point.
 uv run python -c "from pathlib import Path; from zipfile import ZipFile; wheels = list(Path('dist').glob('*.whl')); assert len(wheels) == 1, 'Expected exactly one wheel'; z = ZipFile(wheels[0]); names = z.namelist(); assert 'se_adapter_mmt/mmt.toml' in names, 'Packaged configuration missing'; eps = [n for n in names if n.endswith('.dist-info/entry_points.txt')]; assert eps and 'mmt = se_adapter_mmt:ADAPTER' in z.read(eps[0]).decode(), 'Entry point missing'; print('Wheel configuration and entry point verified')"
 ```
@@ -156,14 +141,35 @@ git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```
 
-Verify actions run on GitHub. After success:
+Verify actions run on GitHub. After success
+the following commands are the equivalent of:
 
 ```shell
-git tag vX.Y.Z -m "X.Y.Z"
-git push origin vX.Y.Z
+# git tag vX.Y.Z -m "X.Y.Z"
+# git push origin vX.Y.Z
 ```
 
-## Only As Needed (delete a tag)
+```shell
+uvx pup-check@latest
+if ($LASTEXITCODE -ne 0) { throw "Repository validation failed" }
+
+$version = uv run --no-sync python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['tool']['hatch']['version']['fallback-version'])"
+if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Cannot read project version" }
+
+$tag = "v$version"
+
+git tag -a $tag -m $version
+if ($LASTEXITCODE -ne 0) { throw "Tag creation failed" }
+
+git push origin $tag
+```
+
+## Delete an Incorrect Tag (Only As Needed)
+
+Use only to correct an erroneous tag, not to retry a failed workflow.
+Do not reuse versions already published to PyPI or archived by Zenodo.
+Do not delete a tag after its version is on PyPI.
+Release a new version instead.
 
 ```shell
 git tag -d vX.Y.Z
